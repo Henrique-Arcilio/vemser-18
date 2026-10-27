@@ -1,0 +1,65 @@
+Aluno: Aldomário Henrique Pereira Arcilio
+
+
+---------------- Container Único ----------------
+1° docker pull docker/welcome-to-docker 
+Utilizado para puxar a imagem do registry para o tutorial.
+
+
+2° docker run --detach --name welcome --publish 8080:80 docker/welcome-to-docker
+ Hoje aprendemos que o comando Run é utilizado para rodar "instanciar" uma imagem em formato de container
+(Algumas tags podem ser acrescidas para: rodar em background, anexar um volume, dar nome, expor portas etc)
+
+-- Com as tags no formato que vimos no encontro técnico, seria (tags abreviadas):
+>> docker run -d --name welcome -p 8080:80 docker/welcome-to-docker
+
+
+4°docker rm --force welcome 
+Como o container foi só um exemplo, usamos o comando acima para deletá-lo.
+(O remove foi forçado pois o container em nenhum momento foi parado (stop),
+logo ainda estava rodando no momento)
+
+---------------- Containers Multiplos (compose) ----------------
+
+1° git clone https://github.com/docker/getting-started-todo-app
+Comando para clonar o repositório do tutorial
+
+ 
+2° cd getting-started-todo-app
+Apenas mudando para pasta do repositório
+
+3° docker compose up --build --detach
+esse é o comando para que o arquivo docker-compose.yaml suba todos os serviços (containers)
+O detach serve para rodar em segundo plano, e o build força o compose a construir as imagens a partir do Dockerfile,
+mesmo que já existam.
+
+4° docker compose ps
+
+com esse comando nós podemos ver os containers criados pelo compose
+
+
+---------------- Mandando uma imagem para o DockerHub ----------------
+
+1° docker build --tag henriquearcilio/getting-started-todo-app .
+
+Criando uma imagem a partir do Dockerfile. --tag serve para dar um nome e também se quiser uma versão
+
+
+2° docker run --detach --name todo --publish 8080:3000 henriquearcilio/getting-started-todo-app
+
+novamente rodando um container a partir da imagem que acabamos de criar.
+
+3° docker login
+Autenticando na conta do DockerHub
+
+4° docker push henriquearcilio/getting-started-todo-app
+uma vez autenticado, é possível mandar para o registry.
+(Lembrar da necessidade do nome/ ser igual ao noem da conta)
+
+
+---------------- Limpando ----------------
+1° docker rm --force todo  
+removendo conteiner Único
+
+2° docker compose down --volumes
+removendo containers multiplos (compose) e seus volumes
