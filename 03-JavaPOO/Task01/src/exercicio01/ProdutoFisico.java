@@ -1,6 +1,7 @@
 package exercicio01;
 
 public class ProdutoFisico extends Produto {
+
     private double peso;
     private double taxaFrete;
 
@@ -8,6 +9,11 @@ public class ProdutoFisico extends Produto {
         super(nome, precoBase);
         this.peso = peso;
         this.taxaFrete = taxaFrete;
+    }
+
+    @Override
+    public double calcularPrecoFinal() {
+        return getPrecoBase() + getPeso() * getTaxaFrete();
     }
 
     public double getPeso() {
