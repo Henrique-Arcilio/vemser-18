@@ -21,7 +21,7 @@ public class Guerreiro extends Personagem {
             armadura = 0;
         }
 
-        setVida(danoRecebido);
+        super.receberDano(danoRecebido);
     }
 
     public int getArmadura() {
