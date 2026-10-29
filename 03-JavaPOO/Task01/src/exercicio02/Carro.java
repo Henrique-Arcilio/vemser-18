@@ -17,6 +17,13 @@ public class Carro extends Veiculo{
         return getPrecoBase() + taxaPorPorta + taxaPorArCondicionado;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nQuantidade de Portas: " + quantidadePortas +
+                "\nTem Ar-Condicionado: " + temArCondicionado;
+    }
+
     public byte getQuantidadePortas() {
         return quantidadePortas;
     }

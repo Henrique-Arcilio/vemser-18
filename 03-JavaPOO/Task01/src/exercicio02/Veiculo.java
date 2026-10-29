@@ -14,6 +14,14 @@ public class Veiculo {
         this.precoBase = precoBase;
     }
 
+    @Override
+    public String toString() {
+        return "Marca: " + getMarca() +
+                "\nModelo: " + getModelo() +
+                "\nAno de Fabricação: " + getAnoFabricacao() +
+                "\nPreço Base: R$" + getPrecoBase();
+    }
+
     public double calcularImposto(){
         return getPrecoBase();
     }

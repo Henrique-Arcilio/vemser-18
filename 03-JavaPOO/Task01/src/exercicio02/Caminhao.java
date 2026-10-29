@@ -18,6 +18,13 @@ public class Caminhao extends Veiculo{
         return getPrecoBase() + taxaPorTonelada + taxaPorEixo;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nCapacidade de Carga (toneladas): " + capacidadeCargaToneladas +
+                "\nQuantidade de Eixos: " + quantidadeEixos;
+    }
+
     public double getCapacidadeCargaToneladas() {
         return capacidadeCargaToneladas;
     }
