@@ -21,7 +21,8 @@ public class Carro extends Veiculo{
     public String toString() {
         return super.toString() +
                 "\nQuantidade de Portas: " + quantidadePortas +
-                "\nTem Ar-Condicionado: " + temArCondicionado;
+                "\nTem Ar-Condicionado: " + temArCondicionado +
+                String.format("\nPreço com Imposto: R$%.2f", calcularImposto());
     }
 
     public byte getQuantidadePortas() {

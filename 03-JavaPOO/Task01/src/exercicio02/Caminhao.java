@@ -22,7 +22,8 @@ public class Caminhao extends Veiculo{
     public String toString() {
         return super.toString() +
                 "\nCapacidade de Carga (toneladas): " + capacidadeCargaToneladas +
-                "\nQuantidade de Eixos: " + quantidadeEixos;
+                "\nQuantidade de Eixos: " + quantidadeEixos +
+                String.format("\nPreço com Imposto: R$%.2f", calcularImposto());
     }
 
     public double getCapacidadeCargaToneladas() {
