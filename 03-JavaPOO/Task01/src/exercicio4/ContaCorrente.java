@@ -9,8 +9,8 @@ public class ContaCorrente extends ContaBancaria {
         if(valor > getSaldo()){
             double valorRetiradoDoLimite = valor - getSaldo();
             if(limiteChequeEspecial >= valorRetiradoDoLimite){
-                super.sacar(getSaldo());
-                System.out.println("Foi sacado: " + getSaldo());
+                super.sacar(valor);
+                System.out.println("Foi sacado: " + valor);
                 limiteChequeEspecial -= valorRetiradoDoLimite;
                 System.out.println("Limite de cheque utilizado: " + valorRetiradoDoLimite);
             }
@@ -19,7 +19,7 @@ public class ContaCorrente extends ContaBancaria {
             }
         }else {
             super.sacar(valor);
-            System.out.println("Foi sacado: " + getSaldo());
+            System.out.println("Foi sacado: " + valor);
         }
 
     }

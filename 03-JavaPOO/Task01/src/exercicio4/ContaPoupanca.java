@@ -8,8 +8,8 @@ public class ContaPoupanca extends ContaBancaria{
 
     @Override
     public void sacar(double valor) {
-        if(valor == super.getSaldo()){
-            System.out.println("Você não pode sacar");
+        if(valor > super.getSaldo()){
+            System.out.println("Você não pode sacar R$" + valor);
         }
         else {
             super.sacar(valor);
