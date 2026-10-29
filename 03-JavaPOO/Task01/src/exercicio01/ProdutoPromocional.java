@@ -14,6 +14,13 @@ public class ProdutoPromocional extends Produto{
         return  getPrecoBase() + getPrecoBase() * getPercentualDescontoFixo();
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n" +
+                "Percentual de Desconto: " +
+                (percentualDescontoFixo * 100) + "%" + "\n" +
+                String.format("Preço Final: R$%.2f ", calcularPrecoFinal());
+    }
 
     public double getPercentualDescontoFixo() {
         return percentualDescontoFixo;

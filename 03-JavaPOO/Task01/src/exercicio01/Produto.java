@@ -21,4 +21,10 @@ public class Produto {
     public double calcularPrecoFinal(){
         return this.getPrecoBase();
     }
+
+    @Override
+    public String toString() {
+        return  "Nome: " + nome + "\n" +
+                "Preço Base: R$" + precoBase;
+    }
 }

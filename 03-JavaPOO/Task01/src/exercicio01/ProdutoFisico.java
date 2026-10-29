@@ -16,6 +16,14 @@ public class ProdutoFisico extends Produto {
         return getPrecoBase() + getPeso() * getTaxaFrete();
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n" +
+                "Peso: " + peso + "KG" + "\n" +
+                "Taxa de Frete (por KG): " + "R$" + taxaFrete + "\n" +
+                String.format("Preço Final: R$%.2f ", calcularPrecoFinal());
+    }
+
     public double getPeso() {
         return peso;
     }
