@@ -11,6 +11,13 @@ public class Imovel {
         this.valorBase = valorBase;
     }
 
+    @Override
+    public String toString() {
+        return "Endereço: " + endereco + "\n" +
+                "Área total: " + areaTotal + " m²" + "\n" +
+                String.format("Valor base: R$ %.2f", valorBase);
+    }
+
     public double calcularValorTotalLocacao(){
         return getValorBase();
     }

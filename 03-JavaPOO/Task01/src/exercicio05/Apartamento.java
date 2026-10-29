@@ -15,6 +15,13 @@ public class Apartamento extends Imovel{
         return super.calcularValorTotalLocacao() + getValorCondominio();
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n" +
+                "Andar: " + numeroAndar + "\n" +
+                "Valor: R$ " + valorCondominio + "\n";
+    }
+
     public int getNumeroAndar() {
         return numeroAndar;
     }

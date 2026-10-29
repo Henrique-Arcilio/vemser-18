@@ -18,6 +18,13 @@ public class Casa extends Imovel{
         return super.calcularValorTotalLocacao();
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n" +
+                "Tamanho do quintal: " + tamanhoQuintal + " m²" + "\n" +
+                "Piscina: " + possuiPiscina + "\n";
+    }
+
     public double getTamanhoQuintal() {
         return tamanhoQuintal;
     }
