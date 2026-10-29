@@ -19,6 +19,13 @@ public class IngressoVIP extends Ingresso{
         return super.calcularPrecoFinal() + valorCamarote + valorOpenBar;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n" +
+                "Valor do camarote: R$"+ valorCamarote + "\n" +
+                "Tem open bar: " + (temOpenBar ? "Sim" : "Não");
+    }
+
     public double getValorCamarote() {
         return valorCamarote;
     }

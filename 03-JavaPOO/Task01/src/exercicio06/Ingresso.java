@@ -14,6 +14,12 @@ public class Ingresso {
         return getPrecoBase();
     }
 
+    @Override
+    public String toString() {
+        return "Nome do evento: " + nomeEvento + "\n" +
+                "Preço base: R$" + precoBase + "\n";
+    }
+
     public String getNomeEvento() {
         return nomeEvento;
     }

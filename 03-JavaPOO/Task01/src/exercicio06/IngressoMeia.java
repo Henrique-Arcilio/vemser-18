@@ -16,6 +16,13 @@ public class IngressoMeia extends Ingresso{
         return super.calcularPrecoFinal() - desconto;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n" +
+                "Documento comprobatório: " + documentoComprobatorio;
+    }
+
+
     public String getDocumentoComprobatorio() {
         return documentoComprobatorio;
     }

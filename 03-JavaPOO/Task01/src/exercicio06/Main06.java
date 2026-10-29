@@ -43,7 +43,8 @@ public class Main06 {
 
         }
         for(Ingresso ingresso : ingressos){
-            System.out.println("Valor final: R$" + ingresso.calcularPrecoFinal());
+            System.out.println(ingresso);
+            System.out.println("Valor final: R$" +ingresso.calcularPrecoFinal());
         }
     }
 }
