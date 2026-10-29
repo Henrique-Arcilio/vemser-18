@@ -53,6 +53,8 @@ public class Main03 {
         } else {
             System.out.println(inimigo.getNome() + " venceu!");
         }
+
+        scanner.close();
     }
 
     public static Personagem criarPersonagem(String opcao, String nome){
