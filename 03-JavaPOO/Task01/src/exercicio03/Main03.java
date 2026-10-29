@@ -22,7 +22,7 @@ public class Main03 {
         System.out.println("Nome do inimigo: ");
         String nomeInimigo = scanner.nextLine();
 
-        Personagem inimigo = criarPersonagem(personagemEscolhido, nomeInimigo);
+        Personagem inimigo = criarPersonagem(inimigoEscolhido, nomeInimigo);
 
 
     }
@@ -54,9 +54,12 @@ public class Main03 {
                 break;
 
             default:
-                System.out.println("Opção inválida");
+                System.out.println("Opção de personagem inválida");
+                System.out.println("O personagem será um Guerreiro especial");
+                personagem = new Guerreiro(nome, 150, 3, 40, 200);
                 break;
         }
-        return null;
+        return personagem;
     }
+
 }
