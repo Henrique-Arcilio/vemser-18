@@ -45,6 +45,11 @@ public class Main04 {
 
         System.out.println("Saldo: R$" + poupanca.getSaldo());
 
+        System.out.println("------------------------------");
+        System.out.println("Depositando: R$ 40 reais para render 50%");
+        poupanca.depositar(40.0);
+        poupanca.renderRendimento(0.5);
+        System.out.println("Seu saldo agora é: " + poupanca.getSaldo());
 
     }
 }
