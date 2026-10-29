@@ -10,6 +10,14 @@ public class Casa extends Imovel{
         this.possuiPiscina = possuiPiscina;
     }
 
+    @Override
+    public double calcularValorTotalLocacao() {
+        if(possuiPiscina){
+            return super.calcularValorTotalLocacao() + 300;
+        }
+        return super.calcularValorTotalLocacao();
+    }
+
     public double getTamanhoQuintal() {
         return tamanhoQuintal;
     }

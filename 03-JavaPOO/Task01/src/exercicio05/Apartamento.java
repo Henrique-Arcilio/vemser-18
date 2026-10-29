@@ -10,6 +10,11 @@ public class Apartamento extends Imovel{
         this.valorCondominio = valorCondominio;
     }
 
+    @Override
+    public double calcularValorTotalLocacao() {
+        return super.calcularValorTotalLocacao() + getValorCondominio();
+    }
+
     public int getNumeroAndar() {
         return numeroAndar;
     }
