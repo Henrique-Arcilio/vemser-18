@@ -3,9 +3,9 @@ package exercicio03;
 public class Mago extends Personagem {
     private int mana;
 
-    public Mago(String nome, int vida, int nivel, int danoBase, int mana) {
+    public Mago(String nome, int vida, int nivel, int danoBase) {
         super(nome, vida, nivel, danoBase);
-        this.mana = 100;
+        this.mana = 100 + getNivel() * 10;
     }
 
     @Override

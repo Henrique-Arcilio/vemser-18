@@ -11,7 +11,7 @@ public class Arqueiro extends Personagem {
         double percentualAleatorio = Math.random();
 
         if(percentualAleatorio >= 0.5){
-            return super.atacar() * 3;
+            return super.atacar() * getNivel();
         }
         return super.atacar();
 

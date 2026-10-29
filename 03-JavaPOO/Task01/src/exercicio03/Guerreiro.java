@@ -6,6 +6,7 @@ public class Guerreiro extends Personagem {
     public Guerreiro(String nome, int vida, int nivel, int danoBase, int armadura) {
         super(nome, vida, nivel, danoBase);
         this.armadura = armadura;
+        this.armadura += getNivel() * 10;
     }
 
     @Override
