@@ -10,6 +10,12 @@ public class IngressoMeia extends Ingresso{
         this.percentualDesconto = percentualDesconto;
     }
 
+    @Override
+    public double calcularPrecoFinal() {
+        double desconto = getPrecoBase() * percentualDesconto;
+        return super.calcularPrecoFinal() - desconto;
+    }
+
     public String getDocumentoComprobatorio() {
         return documentoComprobatorio;
     }

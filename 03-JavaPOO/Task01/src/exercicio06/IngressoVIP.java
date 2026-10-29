@@ -10,7 +10,14 @@ public class IngressoVIP extends Ingresso{
         this.temOpenBar = temOpenBar;
     }
 
-
+    @Override
+    public double calcularPrecoFinal() {
+        int valorOpenBar = 0;
+        if(temOpenBar){
+            valorOpenBar = 45;
+        }
+        return super.calcularPrecoFinal() + valorCamarote + valorOpenBar;
+    }
 
     public double getValorCamarote() {
         return valorCamarote;
