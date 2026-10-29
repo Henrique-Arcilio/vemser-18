@@ -1,0 +1,28 @@
+package exercicio02;
+
+public class Carro extends Veiculo{
+    private byte quantidadePortas;
+    private boolean temArCondicionado;
+
+    public Carro(String marca, String modelo, int anoFabricacao, double precoBase, byte quantidadePortas, boolean temArCondicionado) {
+        super(marca, modelo, anoFabricacao, precoBase);
+        this.quantidadePortas = quantidadePortas;
+        this.temArCondicionado = temArCondicionado;
+    }
+
+    public byte getQuantidadePortas() {
+        return quantidadePortas;
+    }
+
+    public void setQuantidadePortas(byte quantidadePortas) {
+        this.quantidadePortas = quantidadePortas;
+    }
+
+    public boolean isTemArCondicionado() {
+        return temArCondicionado;
+    }
+
+    public void setTemArCondicionado(boolean temArCondicionado) {
+        this.temArCondicionado = temArCondicionado;
+    }
+}
