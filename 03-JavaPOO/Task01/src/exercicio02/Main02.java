@@ -24,13 +24,12 @@ public class Main02 {
 
         System.out.print("Quantidade de portas: ");
         byte quantidadePortas = scanner.nextByte();
+        scanner.nextLine();
 
         System.out.print("Tem ar-condicionado? (S/N): ");
         boolean temArCondicionado = scanner.nextLine().equalsIgnoreCase("S");
 
         veiculos[0] = new Carro(marca, modelo, anoFabricacao, precoBase, quantidadePortas, temArCondicionado);
-
-        scanner.nextLine();
 
         System.out.println("========== Caminhao ==========");
 
