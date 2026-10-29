@@ -8,6 +8,21 @@ public class Guerreiro extends Personagem {
         this.armadura = armadura;
     }
 
+    @Override
+    public void receberDano(int dano) {
+        int danoRecebido = dano;
+
+        if(armadura >= dano){
+            armadura -= dano;
+            danoRecebido = 0;
+        } else {
+            danoRecebido -= armadura;
+            armadura = 0;
+        }
+
+        setVida(danoRecebido);
+    }
+
     public int getArmadura() {
         return armadura;
     }
