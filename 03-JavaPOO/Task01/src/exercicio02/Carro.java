@@ -10,6 +10,13 @@ public class Carro extends Veiculo{
         this.temArCondicionado = temArCondicionado;
     }
 
+    @Override
+    public double calcularImposto() {
+        double taxaPorPorta = quantidadePortas * 70;
+        double taxaPorArCondicionado = temArCondicionado ? 300 : 0;
+        return getPrecoBase() + taxaPorPorta + taxaPorArCondicionado;
+    }
+
     public byte getQuantidadePortas() {
         return quantidadePortas;
     }

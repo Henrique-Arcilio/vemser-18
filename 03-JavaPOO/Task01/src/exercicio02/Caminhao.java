@@ -10,6 +10,14 @@ public class Caminhao extends Veiculo{
         this.quantidadeEixos = quantidadeEixos;
     }
 
+    @Override
+    public double calcularImposto() {
+        double taxaPorTonelada = capacidadeCargaToneladas * 70;
+        double taxaPorEixo = quantidadeEixos * 100;
+
+        return getPrecoBase() + taxaPorTonelada + taxaPorEixo;
+    }
+
     public double getCapacidadeCargaToneladas() {
         return capacidadeCargaToneladas;
     }
