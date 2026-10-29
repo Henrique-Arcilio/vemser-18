@@ -16,4 +16,11 @@ public class ContaPoupanca extends ContaBancaria{
             System.out.println("Valor sacado: R$" + valor);
         }
     }
+
+    public void renderRendimento(double taxa) {
+        double rendimento = getSaldo() * taxa;
+
+        System.out.println("Seu dinheiro rendeu: R$ " + rendimento);
+        depositar(rendimento);
+    }
 }
