@@ -23,8 +23,36 @@ public class Main03 {
         String nomeInimigo = scanner.nextLine();
 
         Personagem inimigo = criarPersonagem(inimigoEscolhido, nomeInimigo);
+        mostrarInfoDaPartida(player, inimigo);
+
+        while (player.getVida() > 0 && inimigo.getVida() > 0) {
+            System.out.println("Aperte enter para atacar");
+            scanner.nextLine();
+
+            int danoPlayer = player.atacar();
+            System.out.println(player.getNome() + " atacou " + inimigo.getNome() + ", causando " + danoPlayer + " de dano.");
+            inimigo.receberDano(danoPlayer);
+
+            if (inimigo.getVida() <= 0) {
+                break;
+            }
+
+            int danoInimigo = inimigo.atacar();
+            System.out.println(inimigo.getNome() + " atacou " + player.getNome()+  "causando " + danoInimigo + " de dano.");
+            player.receberDano(danoInimigo);
 
 
+            System.out.println("Vida do jogador: " + player.getVida());
+            System.out.println("Vida do inimigo: " + inimigo.getVida());
+        }
+
+        System.out.println("===== FIM =====");
+
+        if (player.getVida() > 0) {
+            System.out.println(player.getNome() + " venceu!");
+        } else {
+            System.out.println(inimigo.getNome() + " venceu!");
+        }
     }
 
     public static Personagem criarPersonagem(String opcao, String nome){
@@ -60,6 +88,21 @@ public class Main03 {
                 break;
         }
         return personagem;
+    }
+
+
+    public static void mostrarInfoDaPartida(Personagem player, Personagem inimigo) {
+        System.out.println("===== VOCÊ =====");
+        System.out.println("Nome: " + player.getNome());
+        System.out.println("Nível: " + player.getNivel());
+        System.out.println("Vida: " + player.getVida());
+        System.out.println("Dano base: " + player.getDanoBase());
+
+        System.out.println("===== INIMIGO =====");
+        System.out.println("Nome: " + inimigo.getNome());
+        System.out.println("Nível: " + inimigo.getNivel());
+        System.out.println("Vida: " + inimigo.getVida());
+        System.out.println("Dano base: " + inimigo.getDanoBase());
     }
 
 }
