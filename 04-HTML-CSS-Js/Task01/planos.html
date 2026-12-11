@@ -27,15 +27,109 @@
         <a href="./planos.html" aria-current="page">Planos</a>
         <a href="./contato.html">Contato</a>
       </nav>
+
+      <div role="group" aria-label="Tamanho da fonte">
+        <button type="button" id="aumentar-fonte" aria-label="Aumentar fonte">
+          A+
+        </button>
+        <button type="button" id="diminuir-fonte" aria-label="Diminuir fonte">
+          A-
+        </button>
+        <button type="button" id="botao-filtro" aria-pressed="false">
+          Alto contraste
+        </button>
+      </div>
     </header>
 
     <main id="conteudo-principal">
-      <h1>Planos</h1>
+      <h1>Planos e coberturas</h1>
+
+      <section aria-labelledby="titulo-planos">
+        <h2 id="titulo-planos">Escolha o plano para sua necessidade</h2>
+        <p>
+          Conheça as modalidades disponíveis e encontre uma opção adequada para
+          você, sua família ou sua empresa.
+        </p>
+
+        <h3>Plano Individual</h3>
+        <p>
+          Para uma pessoa que busca atendimento médico, exames e suporte
+          preventivo com liberdade de escolha.
+        </p>
+
+        <h3>Plano Familiar</h3>
+        <p>
+          Para famílias que desejam atendimento integrado, com cobertura para
+          diferentes fases da vida.
+        </p>
+
+        <h3>Plano Empresarial</h3>
+        <p>
+          Para empresas que querem cuidar da saúde de colaboradores e
+          dependentes com benefícios personalizados.
+        </p>
+
+        <a href="./contato.html">Solicitar uma cotação</a>
+      </section>
+
+      <section aria-labelledby="titulo-carencias">
+        <h2 id="titulo-carencias">Prazos de carência e coberturas</h2>
+        <p id="descricao-tabela">
+          Os prazos abaixo são exemplos ilustrativos. Consulte o contrato para
+          confirmar as condições da modalidade escolhida.
+        </p>
+
+        <table aria-describedby="descricao-tabela">
+          <caption>
+            Prazos de carência por procedimento
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Procedimento</th>
+              <th scope="col">Prazo de carência</th>
+              <th scope="col">Cobertura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Urgência e emergência</th>
+              <td>24 horas</td>
+              <td>Atendimento imediato em casos urgentes</td>
+            </tr>
+            <tr>
+              <th scope="row">Consultas médicas</th>
+              <td>30 dias</td>
+              <td>Consultas em clínicas e profissionais da rede</td>
+            </tr>
+            <tr>
+              <th scope="row">Exames simples</th>
+              <td>30 dias</td>
+              <td>Exames laboratoriais e de imagem básicos</td>
+            </tr>
+            <tr>
+              <th scope="row">Internação</th>
+              <td>180 dias</td>
+              <td>Internações clínicas e cirúrgicas</td>
+            </tr>
+            <tr>
+              <th scope="row">Parto</th>
+              <td>300 dias</td>
+              <td>Assistência ao parto e ao recém-nascido</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
     </main>
 
     <footer>
+      <p>
+        &copy; <span id="ano-atual"></span> Plena Saúde. Todos os direitos
+        reservados.
+      </p>
+      <p>Ouvidoria: (11) 1234-5678</p>
+      <p>Emergência: 192</p>
     </footer>
 
-    <script src="./js/script.js"></script>
+    <script src="./js/script.js" defer></script>
   </body>
 </html>
