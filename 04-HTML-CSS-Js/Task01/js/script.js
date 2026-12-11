@@ -1,6 +1,8 @@
 const anoAtual = document.getElementById("ano-atual");
 
-anoAtual?.textContent = new Date().getFullYear();
+if (anoAtual) {
+  anoAtual.textContent = new Date().getFullYear();
+}
 
 const botaoAumentar = document.getElementById("aumentar-fonte");
 const botaoDiminuir = document.getElementById("diminuir-fonte");
@@ -30,6 +32,4 @@ botaoFiltro?.addEventListener("click", () => {
 
   botaoFiltro.textContent = contrasteAtivo? "Desativar alto contraste" : "Ativar alto contraste";
   document.body.classList.toggle("alto-contraste", contrasteAtivo);
-
-  botaoFiltro.setAttribute("aria-pressed", contrasteAtivo);
 });
