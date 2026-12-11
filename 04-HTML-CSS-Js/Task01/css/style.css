@@ -1,12 +1,17 @@
 :root {
-  --cor-primaria: #123B5D;
-  --cor-secundaria: #167A63;
-  --cor-fundo: #F7FAF8;
-  --cor-texto: #172B3A;
-  --cor-alerta: #B42318;
+  font-size: 100%;
+  --cor-primaria: #123b5d;
+  --cor-secundaria: #167a63;
+  --cor-fundo: #f7faf8;
+  --cor-superficie: #ffffff;
+  --cor-texto: #172b3a;
+  --cor-texto-suave: #435766;
+  --cor-alerta: #b42318;
+  --cor-borda: #aebbc4;
+  --fonte-principal: "Plus Jakarta Sans", sans-serif;
 }
 
-
-*, *::before, *::after {
+*,*::before,*::after {
   box-sizing: border-box;
 }
+

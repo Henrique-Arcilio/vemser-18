@@ -14,26 +14,92 @@
     <link rel="icon" href="./favicon.ico" type="image/x-icon" />
   </head>
   <body>
-    <section>
-      <a href="#conteudo-principal" class="skip-link">
-        Pular para o conteúdo principal
-      </a>
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o conteúdo principal
+    </a>
 
-      <header>
-        <nav aria-label="Navegação principal">
-          <a href="./index.html">Início</a>
-          <a href="./planos.html" aria-current="page">Planos</a>
-          <a href="./contato.html">Contato</a>
-        </nav>
-      </header>
+    <header>
+      <div class="logo">
+        <a href="./index.html" aria-label="Plena Saúde - Página inicial">
+          <img src="./img/logo.png" alt="Plena Saúde" />
+        </a>
+      </div>
 
-      <main id="conteudo-principal">
-        <h1>Cuidados de saúde para você e sua família</h1>
-      </main>
+      <nav aria-label="Navegação principal">
+        <a href="./index.html" aria-current="page">Início</a>
+        <a href="./planos.html">Planos</a>
+        <a href="./contato.html">Contato</a>
+      </nav>
 
-      <footer>
-        
-      </footer>
-    </section>
+      <div aria-label="Controles de acessibilidade">
+        <button type="button" id="aumentar-fonte" aria-label="Aumentar fonte">
+          A+
+        </button>
+
+        <button type="button" id="diminuir-fonte" aria-label="Diminuir fonte">
+          A-
+        </button>
+
+        <button type="button" id="botao-filtro" aria-pressed="false">
+          Alto contraste
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="destaque" aria-label="Apresentação da Plena Saúde">
+        <figure class="destaque-imagem">
+          <img
+            src="./img/banner-atendimento.jpeg"
+            alt="Profissional de saúde acolhendo uma paciente durante uma consulta."
+            width="1200"
+            height="800"
+          />
+
+          <figcaption>
+            Atendimento acolhedor e orientado às necessidades do paciente.
+          </figcaption>
+        </figure>
+
+        <div class="destaque-conteudo">
+          <h1>Cuidados de saúde para você e sua família</h1>
+
+          <h2>Por que escolher a Plena Saúde?</h2>
+
+          <h3>Atendimento humanizado</h3>
+          <p>
+            Receba orientação clara e acolhedora em todas as etapas do
+            atendimento.
+          </p>
+
+          <h3>Rede ampla de atendimento</h3>
+          <p>
+            Encontre profissionais e unidades próximas para cuidar da sua saúde.
+          </p>
+
+          <h3>Informação acessível</h3>
+          <p>
+            Consulte planos, coberturas e canais de atendimento de forma clara.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-atendimento">
+        <h2 id="titulo-atendimento">Precisa de atendimento?</h2>
+
+        <a href="./contato.html"> Solicitar cotação ou atendimento </a>
+
+        <a href="tel:192"> Ligar para emergência: 192 </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; <span id="ano-atual"></span> Plena Saúde. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+
+    <script src="./js/script.js" defer></script>
   </body>
 </html>
