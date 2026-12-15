@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Explore imagens astronômicas e descubra o universo com o Cosmos Explorer."
+    />
+
+    <meta name="theme-color" content="#101827" />
+
+    <title>Cosmos Explorer | Explore o universo</title>
+
+    <link rel="icon" type="image/png" href="favicon.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">
+      Ir direto para o conteúdo principal
+    </a>
+
+    <header class="cabecalho">
+      <a href="#inicio" class="logo">
+        <span aria-hidden="true">✦</span>
+        Cosmos Explorer
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="navegacao">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#descobertas">Descobertas</a></li>
+          <li><a href="#favoritos">Favoritos</a></li>
+        </ul>
+      </nav>
+
+      <div
+        class="controles-acessibilidade"
+        role="group"
+        aria-label="Controles de acessibilidade"
+      >
+        <button
+          id="diminuir-fonte"
+          type="button"
+          aria-label="Diminuir tamanho do texto"
+          title="Diminuir fonte"
+        >
+          A-
+        </button>
+
+        <button
+          id="aumentar-fonte"
+          type="button"
+          aria-label="Aumentar tamanho do texto"
+          title="Aumentar fonte"
+        >
+          A+
+        </button>
+
+        <button id="botao-contraste" type="button" aria-pressed="false">
+          Alto contraste
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section id="inicio" class="apresentacao">
+        <div class="apresentacao-conteudo">
+          <p class="subtitulo">UMA JANELA PARA O UNIVERSO</p>
+
+          <h1>Explore o universo, um dia de cada vez.</h1>
+
+          <p class="descricao">
+            Descubra imagens astronômicas, conheça fenômenos espaciais e
+            encontre algo novo no cosmos.
+          </p>
+
+          <a href="#descobertas" class="botao-principal">
+            Começar a explorar
+          </a>
+        </div>
+
+        <img
+          src="./img/terra-hero.webp"
+          alt="Planeta Terra visto do espaço, com seu horizonte iluminado."
+          class="imagem-hero"
+        />
+      </section>
+
+      <section id="descobertas" class="secao">
+        <header class="secao-cabecalho">
+          <p class="subtitulo">ASTRONOMIA EM DESTAQUE</p>
+
+          <h2>Descobertas do universo</h2>
+
+          <p>
+            Cada dia revela uma nova imagem do espaço. Escolha uma data e
+            descubra o que o universo tem a mostrar.
+          </p>
+        </header>
+
+        <form id="form-busca" class="form-busca">
+          <label for="data-descoberta">
+            Escolha uma data
+
+            <input type="date" id="data-descoberta" name="data" required />
+          </label>
+
+          <button type="submit" class="botao-principal">
+            Buscar descoberta
+          </button>
+        </form>
+
+        <button id="botao-recentes" class="botao-secundario" type="button">
+          Ver descobertas recentes
+        </button>
+
+        <p
+          id="mensagem-carregamento"
+          class="mensagem"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Carregando descoberta...
+        </p>
+
+        <p
+          id="mensagem-erro"
+          class="mensagem mensagem-erro"
+          role="alert"
+          hidden
+        >
+          Não foi possível carregar a descoberta. Tente novamente.
+        </p>
+
+        <section
+          id="cards-container"
+          class="cards-container"
+          aria-label="Resultados das descobertas astronômicas"
+          aria-live="polite"
+        >
+          <!-- Os cards serão criados pelo JavaScript. -->
+        </section>
+      </section>
+
+      <section id="favoritos" class="secao secao-favoritos">
+        <header class="secao-cabecalho">
+          <p class="subtitulo">SUA COLEÇÃO</p>
+
+          <h2>Descobertas favoritas</h2>
+
+          <p>
+            Guarde as imagens que mais chamaram sua atenção e encontre-as
+            novamente quando quiser.
+          </p>
+        </header>
+
+        <p id="mensagem-favoritos-vazios" class="mensagem">
+          Você ainda não possui descobertas favoritas.
+        </p>
+
+        <section
+          id="favoritos-container"
+          class="cards-container"
+          aria-label="Suas descobertas favoritas"
+          aria-live="polite"
+        >
+          <!-- Os favoritos serão criados pelo JavaScript. -->
+        </section>
+      </section>
+
+      <section id="sobre" class="secao secao-sobre">
+        <h2>Sobre o projeto</h2>
+
+        <p>
+          O Cosmos Explorer é um projeto de exploração astronômica que utiliza
+          dados e imagens disponibilizados pela NASA.
+        </p>
+
+        <p>
+          O objetivo é tornar a descoberta do universo simples, acessível e
+          interativa.
+        </p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Cosmos Explorer &copy; 2026</p>
+      <p>Dados e imagens: NASA.</p>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

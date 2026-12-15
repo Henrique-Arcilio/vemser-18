@@ -1,0 +1,526 @@
+/* =========================
+   VARIÁVEIS
+========================= */
+
+:root {
+  --fundo: #101827;
+  --superficie: #1b2738;
+  --superficie-secundaria: #243247;
+
+  --texto: #f1f5f9;
+  --texto-secundario: #b8c4d4;
+
+  --destaque: #8bafff;
+  --destaque-hover: #b1c8ff;
+
+  --borda: #39485e;
+  --erro: #ff8c8c;
+
+  --largura-conteudo: 1280px;
+}
+
+/* =========================
+   RESET E CONFIGURAÇÕES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 10;
+
+  padding: 0.75rem 1rem;
+
+  background-color: var(--destaque);
+  color: #101827;
+
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 4px;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 1.25rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--destaque);
+}
+
+.navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+
+  list-style: none;
+}
+
+.navegacao a {
+  color: var(--texto-secundario);
+}
+
+.navegacao a:hover {
+  color: var(--texto);
+}
+
+/* =========================
+   CONTROLES DE ACESSIBILIDADE
+========================= */
+
+.controles-acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controles-acessibilidade button {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+
+  background-color: var(--superficie);
+  color: var(--texto);
+
+  font-weight: bold;
+}
+
+.controles-acessibilidade button:hover {
+  border-color: var(--destaque);
+}
+
+/* =========================
+   APRESENTAÇÃO
+========================= */
+
+.apresentacao {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+
+  text-align: center;
+}
+
+.apresentacao-conteudo {
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.subtitulo {
+  margin-bottom: 0.75rem;
+
+  color: var(--destaque);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.apresentacao h1 {
+  margin-bottom: 1rem;
+
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.descricao {
+  margin-bottom: 1.5rem;
+  color: var(--texto-secundario);
+}
+
+.imagem-hero {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.botao-principal,
+.botao-secundario {
+  display: inline-block;
+  padding: 0.8rem 1.3rem;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-weight: bold;
+  text-align: center;
+}
+
+.botao-principal {
+  background-color: var(--destaque);
+  color: #101827;
+}
+
+.botao-principal:hover {
+  background-color: var(--destaque-hover);
+}
+
+.botao-secundario {
+  margin-top: 1rem;
+
+  background-color: var(--superficie-secundaria);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+
+.botao-secundario:hover {
+  background-color: var(--borda);
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.secao {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.secao-cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.secao-cabecalho h2,
+.secao-sobre h2 {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+}
+
+.secao-cabecalho > p:last-child {
+  max-width: 650px;
+  color: var(--texto-secundario);
+}
+
+/* =========================
+   FORMULÁRIO DE BUSCA
+========================= */
+
+.form-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  max-width: 600px;
+}
+
+.form-busca label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  font-weight: bold;
+}
+
+.form-busca input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.7rem;
+
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+
+  background-color: var(--superficie);
+  color: var(--texto);
+}
+
+.form-busca input:focus {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.form-busca button {
+  width: 100%;
+  min-height: 46px;
+}
+
+/* =========================
+   MENSAGENS
+========================= */
+
+.mensagem {
+  margin-top: 1.5rem;
+  color: var(--texto-secundario);
+}
+
+.mensagem-erro {
+  color: var(--erro);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards-container {
+  margin-top: 2rem;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  overflow: hidden;
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  background-color: var(--superficie);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card-conteudo {
+  padding: 1.25rem;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.card-data {
+  margin-bottom: 0.75rem;
+  color: var(--destaque);
+  font-size: 0.9rem;
+}
+
+.card-descricao {
+  margin-bottom: 1rem;
+  color: var(--texto-secundario);
+}
+
+.card-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.card-acoes button,
+.card-acoes a {
+  display: inline-block;
+  padding: 0.6rem 0.8rem;
+
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+
+  background-color: var(--superficie-secundaria);
+  color: var(--texto);
+
+  font-size: 0.9rem;
+}
+
+.card-acoes button:hover,
+.card-acoes a:hover {
+  border-color: var(--destaque);
+}
+
+/* =========================
+   FAVORITOS
+========================= */
+
+.secao-favoritos {
+  border-top: 1px solid var(--borda);
+}
+
+/* =========================
+   SOBRE
+========================= */
+
+.secao-sobre {
+  border-top: 1px solid var(--borda);
+}
+
+.secao-sobre p {
+  max-width: 700px;
+  margin-top: 0.75rem;
+  color: var(--texto-secundario);
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.rodape {
+  padding: 2rem 1.25rem;
+
+  border-top: 1px solid var(--borda);
+
+  color: var(--texto-secundario);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   ALTO CONTRASTE
+========================= */
+
+body.alto-contraste {
+  --fundo: #000000;
+  --superficie: #000000;
+  --superficie-secundaria: #171717;
+
+  --texto: #ffffff;
+  --texto-secundario: #ffffff;
+
+  --destaque: #ffff00;
+  --destaque-hover: #ffff80;
+
+  --borda: #ffffff;
+  --erro: #ff8080;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (min-width: 600px) {
+  .cabecalho {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-busca {
+    flex-direction: row;
+    align-items: end;
+  }
+
+  .form-busca label {
+    flex: 1;
+  }
+
+  .form-busca button {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 900px) {
+  .cabecalho {
+    flex-wrap: nowrap;
+  }
+
+  .apresentacao {
+    min-height: 420px;
+    padding: 3rem 1.25rem;
+
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+
+    text-align: left;
+  }
+
+  .apresentacao-conteudo {
+    margin: 0;
+  }
+
+  .imagem-hero {
+    max-height: 340px;
+  }
+}
+
+/* =========================
+   TELAS GRANDES
+========================= */
+
+@media (min-width: 1200px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
