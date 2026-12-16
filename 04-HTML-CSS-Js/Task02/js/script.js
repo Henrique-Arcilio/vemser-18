@@ -41,7 +41,6 @@ botaoContraste.addEventListener("click", () => {
   document.body.classList.toggle("alto-contraste");
 });
 
-
 async function buscarDescoberta(data) {
   const dataFormatada = data.replaceAll("-", "").slice(2);
 
@@ -95,8 +94,16 @@ async function buscarDescoberta(data) {
       adicionarFavorito(descoberta);
     });
 
+    const linkWhatsApp = document.createElement("a");
+    const mensagemWhatsApp = `${descoberta.title} ${descoberta.hdurl}`;
+
+    linkWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(mensagemWhatsApp)}`;
+    linkWhatsApp.target = "_blank";
+    linkWhatsApp.rel = "noopener noreferrer";
+    linkWhatsApp.textContent = "Enviar para o WhatsApp";
+
     conteudo.append(titulo, descricao);
-    acoes.append(botaoFavorito);
+    acoes.append(botaoFavorito, linkWhatsApp);
 
     card.append(imagem, conteudo, acoes);
 
@@ -120,7 +127,6 @@ formBusca.addEventListener("submit", (evento) => {
 
   buscarDescoberta(data);
 });
-
 
 function adicionarFavorito(descoberta) {
   const favoritos = JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || [];
@@ -171,3 +177,5 @@ function renderizarFavoritos() {
     favoritosContainer.append(card);
   });
 }
+
+renderizarFavoritos();
