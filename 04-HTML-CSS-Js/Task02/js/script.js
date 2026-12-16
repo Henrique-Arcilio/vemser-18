@@ -16,7 +16,6 @@ const favoritosContainer = document.getElementById("favoritos-container");
 
 const formBusca = document.getElementById("form-busca");
 const campoData = document.getElementById("data-descoberta");
-const botaoRecentes = document.getElementById("botao-recentes");
 
 const mensagemCarregamento = document.getElementById("mensagem-carregamento");
 const mensagemErro = document.getElementById("mensagem-erro");
@@ -41,6 +40,7 @@ botaoDiminuirFonte.addEventListener("click", () => {
 botaoContraste.addEventListener("click", () => {
   document.body.classList.toggle("alto-contraste");
 });
+
 
 async function buscarDescoberta(data) {
   const dataFormatada = data.replaceAll("-", "").slice(2);
@@ -68,19 +68,38 @@ async function buscarDescoberta(data) {
     const descoberta = dados[0];
 
     const card = document.createElement("article");
-    const imagem = document.createElement("img");
-    const titulo = document.createElement("h2");
-    const descricao = document.createElement("p");
+    card.classList.add("card");
 
+    const imagem = document.createElement("img");
     imagem.src = descoberta.hdurl;
     imagem.alt = descoberta.alt || descoberta.title;
 
+    const conteudo = document.createElement("section");
+    conteudo.classList.add("card-conteudo");
+
+    const titulo = document.createElement("h3");
     titulo.textContent = descoberta.title;
-    descricao.innerHTML = descoberta.explanation;
 
-    card.append(imagem, titulo, descricao);
+    const descricao = document.createElement("p");
+    descricao.classList.add("card-descricao");
+    descricao.textContent = descoberta.explanation;
 
-    cardsContainer.innerHTML = "";
+    const acoes = document.createElement("section");
+    acoes.classList.add("card-acoes");
+
+    const botaoFavorito = document.createElement("button");
+    botaoFavorito.type = "button";
+    botaoFavorito.textContent = "Adicionar aos favoritos";
+
+    botaoFavorito.addEventListener("click", () => {
+      adicionarFavorito(descoberta);
+    });
+
+    conteudo.append(titulo, descricao);
+    acoes.append(botaoFavorito);
+
+    card.append(imagem, conteudo, acoes);
+
     cardsContainer.append(card);
 
   } catch (erro) {
@@ -101,3 +120,54 @@ formBusca.addEventListener("submit", (evento) => {
 
   buscarDescoberta(data);
 });
+
+
+function adicionarFavorito(descoberta) {
+  const favoritos = JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || [];
+
+  const jaExiste = favoritos.some(
+    (favorito) => favorito.date === descoberta.date
+  );
+
+  if (jaExiste) {
+    return;
+  }
+
+  favoritos.push(descoberta);
+
+  localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos));
+
+  renderizarFavoritos();
+}
+
+function renderizarFavoritos() {
+  const favoritos = JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || [];
+
+  favoritosContainer.innerHTML = "";
+
+  mensagemFavoritosVazios.hidden = favoritos.length > 0;
+
+  favoritos.forEach((favorito) => {
+    const card = document.createElement("article");
+    card.classList.add("card");
+
+    const imagem = document.createElement("img");
+    imagem.src = favorito.hdurl;
+    imagem.alt = favorito.alt || favorito.title;
+
+    const conteudo = document.createElement("section");
+    conteudo.classList.add("card-conteudo");
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = favorito.title;
+
+    const descricao = document.createElement("p");
+    descricao.classList.add("card-descricao");
+    descricao.textContent = favorito.explanation;
+
+    conteudo.append(titulo, descricao);
+    card.append(imagem, conteudo);
+
+    favoritosContainer.append(card);
+  });
+}
