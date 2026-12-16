@@ -82,7 +82,7 @@ async function buscarDescoberta(data) {
 
     const descricao = document.createElement("p");
     descricao.classList.add("card-descricao");
-    descricao.textContent = descoberta.explanation;
+    descricao.innerHTML = descoberta.explanation;
 
     const acoes = document.createElement("section");
     acoes.classList.add("card-acoes");
@@ -163,7 +163,7 @@ function renderizarFavoritos() {
 
     const descricao = document.createElement("p");
     descricao.classList.add("card-descricao");
-    descricao.textContent = favorito.explanation;
+    descricao.innerHTML = favorito.explanation;
 
     conteudo.append(titulo, descricao);
     card.append(imagem, conteudo);
