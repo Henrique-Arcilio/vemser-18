@@ -1,26 +1,179 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   1. Design tokens — Midnight Purple
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Cores */
+  --fundo: #0F0D1A;
+  --header: #211B35;
+  --card: #211B35;
+  --card-destacado: #31264F;
+
+  --botao: #8B5CF6;
+  --on-botao: #0F0D1A;
+  --link: #C4B5FD;
+
+  --titulo: #F5F3FF;
+  --texto-secundario: #A1A1AA;
+  --borda: #3B3155;
+
+  /* Tipografia */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-code: "Geist Mono", monospace;
 }
+
+/* ========================================
+   2. Integração com Tailwind CSS
+======================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Cores */
+  --color-fundo: var(--fundo);
+  --color-header: var(--header);
+  --color-card: var(--card);
+  --color-card-destacado: var(--card-destacado);
+
+  --color-botao: var(--botao);
+  --color-on-botao: var(--on-botao);
+  --color-link: var(--link);
+
+  --color-titulo: var(--titulo);
+  --color-texto-secundario: var(--texto-secundario);
+  --color-borda: var(--borda);
+
+  /* Fontes */
+  --font-display: var(--font-display);
+  --font-headline: var(--font-display);
+  --font-title: var(--font-display);
+  --font-body: var(--font-body);
+  --font-label: var(--font-body);
+  --font-code: var(--font-code);
+
+  /* Tamanhos de fonte */
+  --text-display-lg: 40px;
+  --text-headline-lg: 26px;
+  --text-headline-md: 20px;
+  --text-title-sm: 16px;
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-label-lg: 14px;
+  --text-label-sm: 12px;
+  --text-code-sm: 13px;
+
+  /* Espaçamentos */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Bordas */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   3. Estilos globais
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: var(--fundo);
+  color: var(--titulo);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: var(--botao);
+  color: var(--on-botao);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   4. Tipografia
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--titulo);
+  font-family: var(--font-display);
+}
+
+p {
+  margin: 0;
+  color: var(--texto-secundario);
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+}
+
+/* ========================================
+   5. Responsividade
+======================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --text-display-lg: 28px;
+    --text-headline-lg: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
