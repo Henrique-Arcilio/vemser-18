@@ -1,3 +1,4 @@
+import Card from "../components/Card";
 import CardCodigo from "../components/CardCodigo";
 import Footer from "../components/Footer";
 
@@ -64,18 +65,10 @@ const resultado = somar(10, 20);`}
           </p>
         </section>
 
-        <section className="rounded-xl border border-[#3B3155] bg-[#211B35] p-6">
-          <h3 className="mb-3 text-xl font-semibold text-violet-100">
-            Qual é o papel do compilador?
-          </h3>
-
-          <p className="text-zinc-400">
-            O compilador do TypeScript verifica os tipos e transforma o código
-            em JavaScript. Por isso, mesmo após a transpilação, o código
-            continua seguindo as regras do JavaScript. Afinal ele é javascript
-            no fim das contas =D
-          </p>
-        </section>
+        <Card
+          titulo="Qual é o papel do compilador?"
+          descricao="O compilador do TypeScript verifica os tipos e transforma o código em JavaScript. Por isso, mesmo após a transpilação, o código continua seguindo as regras do JavaScript. Afinal, ele é JavaScript no fim das contas =D"
+        />
       </main>
       <Footer />
     </>
