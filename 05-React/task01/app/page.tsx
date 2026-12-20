@@ -1,8 +1,10 @@
 import Image from "next/image";
 import NavigationCard from "./components/CardNavegacao"
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
+    <>
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-10">
       <section className="flex flex-col gap-4">
         <span className="text-sm font-semibold uppercase tracking-widest text-violet-300">
@@ -47,5 +49,8 @@ export default function Home() {
         />
       </section>
     </main>
+
+    <Footer/>
+    </>
   );
 }
