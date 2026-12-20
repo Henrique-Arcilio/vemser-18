@@ -12,6 +12,8 @@ export default function Header() {
         aria-label="Navegação principal"
         className="flex flex-wrap gap-x-4 gap-y-2"
       >
+        <Link href="/">Inicio</Link>
+        
         <Link href="/transpilacao" className="whitespace-nowrap">
           Transpilação
         </Link>
