@@ -1,6 +1,6 @@
-import Card from "../components/Card";
-import CardCodigo from "../components/CardCodigo";
-import Footer from "../components/Footer";
+import Card from "../../components/Card";
+import CardCodigo from "../../components/CardCodigo";
+import Footer from "../../components/Footer";
 
 export default function Nextjs() {
   return (

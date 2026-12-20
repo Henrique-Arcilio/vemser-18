@@ -1,6 +1,6 @@
 import Image from "next/image";
-import NavigationCard from "./components/CardNavegacao";
-import Footer from "./components/Footer";
+import NavigationCard from "../components/CardNavegacao";
+import Footer from "../components/Footer";
 
 export default function Home() {
   return (

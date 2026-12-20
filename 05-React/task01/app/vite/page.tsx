@@ -1,5 +1,5 @@
-import CardCodigo from "../components/CardCodigo";
-import Footer from "../components/Footer";
+import CardCodigo from "../../components/CardCodigo";
+import Footer from "../../components/Footer";
 
 export default function Vite() {
   return (
