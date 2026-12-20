@@ -1,13 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
+import NavigationCard from "./components/CardNavegacao"
 
 export default function Home() {
   return (
-
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-10">
-     
       <section className="flex flex-col gap-4">
-        
         <span className="text-sm font-semibold uppercase tracking-widest text-violet-300">
           Guia de estudos
         </span>
@@ -31,41 +28,23 @@ export default function Home() {
       />
 
       <section className="grid gap-4 md:grid-cols-3">
-        <Link
+        <NavigationCard
+          titulo="TypeScript"
+          descricao="Entenda como o TypeScript é convertido para JavaScript."
           href="/transpilacao"
-          className="rounded-xl border border-[#3B3155] bg-[#211B35] p-6 transition-colors hover:bg-[#31264F]"
-        >
-          <h3 className="mb-2 text-xl font-semibold text-violet-100">
-            TypeScript
-          </h3>
-          <p className="text-sm text-zinc-400">
-            Entenda como o TypeScript é convertido para JavaScript.
-          </p>
-        </Link>
+        />
 
-        <Link
+        <NavigationCard
+          titulo="React + Vite"
+          descricao="Conheça os fundamentos do React e o funcionamento do Vite."
           href="/vite"
-          className="rounded-xl border border-[#3B3155] bg-[#211B35] p-6 transition-colors hover:bg-[#31264F]"
-        >
-          <h3 className="mb-2 text-xl font-semibold text-violet-100">
-            React + Vite
-          </h3>
-          <p className="text-sm text-zinc-400">
-            Conheça os fundamentos do React e o funcionamento do Vite.
-          </p>
-        </Link>
+        />
 
-        <Link
+        <NavigationCard
+          titulo="Next.js"
+          descricao="Explore os recursos e as arquiteturas de roteamento do Next.js."
           href="/nextjs"
-          className="rounded-xl border border-[#3B3155] bg-[#211B35] p-6 transition-colors hover:bg-[#31264F]"
-        >
-          <h3 className="mb-2 text-xl font-semibold text-violet-100">
-            Next.js
-          </h3>
-          <p className="text-sm text-zinc-400">
-            Explore os recursos e as arquiteturas de roteamento do Next.js.
-          </p>
-        </Link>
+        />
       </section>
     </main>
   );
